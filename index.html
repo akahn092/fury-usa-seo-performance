@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FURY USA — Performance Report | July 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0f;
+    --surface: #0e1117;
+    --surface2: #141820;
+    --surface3: #1a1f2a;
+    --border: #1e2635;
+    --border2: #252d3d;
+    --red: #e8001c;
+    --red-dim: rgba(232,0,28,0.1);
+    --red-glow: rgba(232,0,28,0.25);
+    --amber: #f59e0b;
+    --amber-dim: rgba(245,158,11,0.1);
+    --green: #10b981;
+    --green-dim: rgba(16,185,129,0.1);
+    --blue: #3b82f6;
+    --blue-dim: rgba(59,130,246,0.1);
+    --purple: #8b5cf6;
+    --purple-dim: rgba(139,92,246,0.1);
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; font-size:14px; line-height:1.6; }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg,#0e1117,#0a0d14);
+    border-bottom:1px solid var(--border);
+    padding:24px 48px;
+    display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:100;
+  }
+  .logo-row { display:flex; align-items:center; gap:14px; }
+  .logo-box {
+    width:42px; height:42px; background:var(--red); border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:17px; color:#fff;
+    box-shadow:0 0 18px var(--red-glow);
+  }
+  .brand { font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; color:#fff; }
+  .brand-sub { font-size:11px; color:var(--text-muted); margin-top:2px; }
+  .header-right { display:flex; align-items:center; gap:20px; }
+  .hdate { text-align:right; }
+  .hdate-label { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; }
+  .hdate-val { font-size:13px; font-weight:600; color:var(--text-dim); margin-top:2px; }
+  .live-pill {
+    display:flex; align-items:center; gap:7px;
+    background:var(--red-dim); border:1px solid var(--red-glow);
+    border-radius:20px; padding:6px 14px;
+    font-size:11px; font-weight:700; color:var(--red);
+  }
+  .live-dot { width:7px; height:7px; border-radius:50%; background:var(--red); animation:pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.4;transform:scale(.8);} }
+
+  /* TABS */
+  .tabs {
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    padding:0 48px;
+    display:flex; gap:0; overflow-x:auto;
+  }
+  .tab {
+    padding:14px 20px; font-size:13px; font-weight:500;
+    color:var(--text-muted); cursor:pointer;
+    border-bottom:2px solid transparent;
+    white-space:nowrap; transition:all .2s;
+  }
+  .tab:hover { color:var(--text-dim); }
+  .tab.active { color:var(--red); border-bottom-color:var(--red); font-weight:600; }
+
+  /* MAIN */
+  .main { padding:36px 48px; max-width:1400px; margin:0 auto; }
+  .section { display:none; }
+  .section.active { display:block; }
+
+  /* SECTION HEADER */
+  .sec-eye { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); margin-bottom:6px; }
+  .sec-title { font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#fff; letter-spacing:-.4px; }
+  .sec-desc { font-size:13px; color:var(--text-muted); margin-top:6px; margin-bottom:28px; }
+
+  /* GRIDS */
+  .g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+  .g3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px; }
+  .g2 { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:20px; }
+  .g21 { display:grid; grid-template-columns:2fr 1fr; gap:14px; margin-bottom:20px; }
+
+  /* CARDS */
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+  .card-title { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:16px; }
+
+  /* KPI */
+  .kpi { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; position:relative; overflow:hidden; }
+  .kpi::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+  .kpi.k-red::before { background:var(--red); }
+  .kpi.k-green::before { background:var(--green); }
+  .kpi.k-blue::before { background:var(--blue); }
+  .kpi.k-amber::before { background:var(--amber); }
+  .kpi.k-purple::before { background:var(--purple); }
+  .kpi-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+  .kpi-val { font-family:'Space Grotesk',sans-serif; font-size:34px; font-weight:800; color:#fff; letter-spacing:-1px; line-height:1; margin-bottom:8px; }
+  .kpi-sub { display:flex; align-items:center; gap:8px; font-size:11px; color:var(--text-muted); }
+  .tag { display:inline-flex; align-items:center; gap:3px; border-radius:5px; padding:2px 8px; font-size:10px; font-weight:700; }
+  .tag-up { background:var(--green-dim); color:var(--green); }
+  .tag-down { background:var(--red-dim); color:var(--red); }
+  .tag-flat { background:var(--amber-dim); color:var(--amber); }
+  .tag-blue { background:var(--blue-dim); color:var(--blue); }
+  .tag-neutral { background:var(--surface3); color:var(--text-dim); }
+
+  /* TABLE */
+  .tbl { width:100%; border-collapse:collapse; }
+  .tbl th { text-align:left; padding:9px 12px; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); border-bottom:1px solid var(--border); }
+  .tbl td { padding:11px 12px; font-size:13px; color:var(--text-dim); border-bottom:1px solid rgba(30,38,53,.4); }
+  .tbl tr:last-child td { border-bottom:none; }
+  .tbl tr:hover td { background:var(--surface2); }
+  .tbl td:first-child { color:var(--text); }
+
+  /* PROGRESS */
+  .prog-wrap { margin-bottom:13px; }
+  .prog-head { display:flex; justify-content:space-between; margin-bottom:5px; }
+  .prog-label { font-size:12px; color:var(--text-dim); font-weight:500; }
+  .prog-val { font-size:12px; font-weight:700; color:var(--text); }
+  .prog-bar { height:5px; background:var(--border); border-radius:3px; overflow:hidden; }
+  .prog-fill { height:100%; border-radius:3px; animation:fill 1.2s ease-out forwards; transform-origin:left; }
+  @keyframes fill { from{transform:scaleX(0);} to{transform:scaleX(1);} }
+  .f-red{background:var(--red);} .f-green{background:var(--green);} .f-blue{background:var(--blue);} .f-amber{background:var(--amber);} .f-purple{background:var(--purple);}
+
+  /* STATUS */
+  .pill { display:inline-flex; align-items:center; gap:5px; border-radius:20px; padding:3px 10px; font-size:10px; font-weight:700; }
+  .pill-dot { width:5px; height:5px; border-radius:50%; }
+  .p-live{background:var(--green-dim);color:var(--green);} .p-live .pill-dot{background:var(--green);}
+  .p-wip{background:var(--amber-dim);color:var(--amber);} .p-wip .pill-dot{background:var(--amber);}
+  .p-done{background:var(--blue-dim);color:var(--blue);} .p-done .pill-dot{background:var(--blue);}
+
+  /* WORK ITEMS */
+  .work-row { display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid rgba(30,38,53,.5); }
+  .work-row:last-child { border-bottom:none; }
+  .work-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; margin-top:2px; }
+  .wi-red{background:var(--red-dim);} .wi-green{background:var(--green-dim);} .wi-blue{background:var(--blue-dim);} .wi-amber{background:var(--amber-dim);}
+  .work-title { font-size:14px; font-weight:600; color:#fff; margin-bottom:3px; }
+  .work-desc { font-size:12px; color:var(--text-muted); line-height:1.6; }
+
+  /* DIVIDER */
+  .div { height:1px; background:var(--border); margin:22px 0; }
+
+  /* STAT ROW */
+  .stat-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid rgba(30,38,53,.4); }
+  .stat-row:last-child { border-bottom:none; }
+  .stat-name { font-size:13px; color:var(--text-dim); }
+  .stat-val { font-size:14px; font-weight:700; color:#fff; }
+
+  /* COUNTRY BARS */
+  .country-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .country-name { font-size:12px; color:var(--text-dim); width:90px; flex-shrink:0; }
+  .country-bar-wrap { flex:1; height:5px; background:var(--border); border-radius:3px; overflow:hidden; }
+  .country-bar { height:100%; border-radius:3px; background:var(--blue); }
+  .country-val { font-size:12px; font-weight:700; color:var(--text); width:30px; text-align:right; }
+
+  /* COMPETITOR CARD */
+  .comp-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:14px; }
+  .comp-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+  .comp-domain { font-family:'Space Grotesk',sans-serif; font-size:16px; font-weight:700; color:#fff; }
+  .comp-sub { font-size:11px; color:var(--text-muted); margin-top:3px; }
+  .comp-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .cs { background:var(--surface2); border-radius:8px; padding:12px; }
+  .cs-label { font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .cs-val { font-size:18px; font-weight:700; font-family:'Space Grotesk',sans-serif; color:#fff; }
+
+  /* FOOTER */
+  footer { margin-top:48px; padding:22px 48px; border-top:1px solid var(--border); background:var(--surface); display:flex; justify-content:space-between; align-items:center; }
+  footer .fl { font-size:11px; color:var(--text-muted); }
+  footer .fr { font-size:11px; color:var(--text-muted); }
+  footer .fb { font-weight:700; color:var(--red); }
+
+  @media(max-width:900px){
+    .header,.main,footer,.tabs{padding-left:20px;padding-right:20px;}
+    .g4,.g3{grid-template-columns:repeat(2,1fr);}
+    .g2,.g21{grid-template-columns:1fr;}
+    .comp-stats{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-row">
+    <div class="logo-box">F</div>
+    <div>
+      <div class="brand">FURY USA</div>
+      <div class="brand-sub">Performance & Progress Report</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="hdate">
+      <div class="hdate-label">Report Date</div>
+      <div class="hdate-val">July 1, 2026</div>
+    </div>
+    <div class="hdate">
+      <div class="hdate-label">Data Sources</div>
+      <div class="hdate-val">GA4 · GSC · SEMrush</div>
+    </div>
+    <div class="live-pill"><div class="live-dot"></div>Campaign Active</div>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs" id="navTabs">
+  <div class="tab active" onclick="show('analytics')">📊 Google Analytics</div>
+  <div class="tab" onclick="show('gsc')">🔍 Search Console</div>
+  <div class="tab" onclick="show('semrush')">📈 SEMrush</div>
+  <div class="tab" onclick="show('competitors')">🏁 Competitors</div>
+  <div class="tab" onclick="show('work')">🔧 Work Summary</div>
+</nav>
+
+<main class="main">
+
+<!-- ═══════ GOOGLE ANALYTICS ═══════ -->
+<section id="analytics" class="section active">
+  <div class="sec-eye">Google Analytics 4 — June 2026</div>
+  <div class="sec-title">Site Traffic & User Behavior</div>
+  <div class="sec-desc">All data pulled from GA4 dashboard. Period covers June 2026.</div>
+
+  <!-- USER KPIs -->
+  <div class="g4">
+    <div class="kpi k-blue">
+      <div class="kpi-label">Active Users (30 Days)</div>
+      <div class="kpi-val">175</div>
+      <div class="kpi-sub"><span class="tag tag-blue">↑ Growing</span> 30-day window</div>
+    </div>
+    <div class="kpi k-green">
+      <div class="kpi-label">New Users</div>
+      <div class="kpi-val">149</div>
+      <div class="kpi-sub"><span class="tag tag-up">85%</span> of all users</div>
+    </div>
+    <div class="kpi k-amber">
+      <div class="kpi-label">Active Users (7 Days)</div>
+      <div class="kpi-val">48</div>
+      <div class="kpi-sub"><span class="tag tag-neutral">Weekly</span> snapshot</div>
+    </div>
+    <div class="kpi k-purple">
+      <div class="kpi-label">Avg. Engagement Time</div>
+      <div class="kpi-val">2m 14s</div>
+      <div class="kpi-sub"><span class="tag tag-blue">Strong</span> signal for Google</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <!-- SESSIONS BY CHANNEL -->
+    <div class="card">
+      <div class="card-title">Sessions by Channel</div>
+      <div class="prog-wrap">
+        <div class="prog-head"><span class="prog-label">Direct</span><span class="prog-val">138</span></div>
+        <div class="prog-bar"><div class="prog-fill f-blue" style="width:100%;"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-head"><span class="prog-label">Organic Search</span><span class="prog-val">131</span></div>
+        <div class="prog-bar"><div class="prog-fill f-green" style="width:95%;"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-head"><span class="prog-label">Organic Shopping</span><span class="prog-val">37</span></div>
+        <div class="prog-bar"><div class="prog-fill f-amber" style="width:27%;"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-head"><span class="prog-label">Referral</span><span class="prog-val">12</span></div>
+        <div class="prog-bar"><div class="prog-fill f-purple" style="width:9%;"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-head"><span class="prog-label">Organic Social</span><span class="prog-val">8</span></div>
+        <div class="prog-bar"><div class="prog-fill f-red" style="width:6%;"></div></div>
+      </div>
+      <div class="prog-wrap" style="margin-bottom:0;">
+        <div class="prog-head"><span class="prog-label">Cross-network + Unassigned</span><span class="prog-val">13</span></div>
+        <div class="prog-bar"><div class="prog-fill f-blue" style="width:9%;opacity:.4;"></div></div>
+      </div>
+      <div style="margin-top:16px;background:var(--surface2);border-radius:8px;padding:12px;font-size:12px;color:var(--text-muted);line-height:1.7;">
+        💡 Organic Search (131 sessions) is almost matching Direct (138) — this shows SEO is driving real traffic. Organic Shopping (37) is an additional win.
+      </div>
+    </div>
+
+    <!-- COUNTRIES + EVENTS -->
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title">Active Users by Country</div>
+        <div class="country-row">
+          <div class="country-name">🇺🇸 United States</div>
+          <div class="country-bar-wrap"><div class="country-bar" style="width:100%;background:var(--red);"></div></div>
+          <div class="country-val">87</div>
+        </div>
+        <div class="country-row">
+          <div class="country-name">🇵🇰 Pakistan</div>
+          <div class="country-bar-wrap"><div class="country-bar" style="width:44%;"></div></div>
+          <div class="country-val">38</div>
+        </div>
+        <div class="country-row">
+          <div class="country-name">🇮🇳 India</div>
+          <div class="country-bar-wrap"><div class="country-bar" style="width:13%;background:var(--green);"></div></div>
+          <div class="country-val">11</div>
+        </div>
+        <div class="country-row">
+          <div class="country-name">🇩🇪 Germany</div>
+          <div class="country-bar-wrap"><div class="country-bar" style="width:10%;background:var(--amber);"></div></div>
+          <div class="country-val">9</div>
+        </div>
+        <div class="country-row" style="margin-bottom:0;">
+          <div class="country-name">🌏 Others</div>
+          <div class="country-bar-wrap"><div class="country-bar" style="width:9%;background:var(--purple);"></div></div>
+          <div class="country-val">8</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Event Counts — June 2026</div>
+        <div class="stat-row"><div class="stat-name">user_engagement</div><div class="stat-val">1,200</div></div>
+        <div class="stat-row"><div class="stat-name">session_start</div><div class="stat-val">333</div></div>
+        <div class="stat-row"><div class="stat-name">scroll</div><div class="stat-val">331</div></div>
+        <div class="stat-row"><div class="stat-name">first_visit</div><div class="stat-val">149</div></div>
+        <div class="stat-row"><div class="stat-name">form_start</div><div class="stat-val">51</div></div>
+        <div class="stat-row"><div class="stat-name">form_submit</div><div class="stat-val">36</div></div>
+        <div class="stat-row" style="border:none;"><div class="stat-name">view_search_results</div><div class="stat-val">21</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SEARCH CONSOLE ═══════ -->
+<section id="gsc" class="section">
+  <div class="sec-eye">Google Search Console — As of July 1, 2026</div>
+  <div class="sec-title">Search Performance</div>
+  <div class="sec-desc">Last 28 days vs previous 28 days comparison.</div>
+
+  <div class="g4">
+    <div class="kpi k-green">
+      <div class="kpi-label">Total Clicks</div>
+      <div class="kpi-val">47</div>
+      <div class="kpi-sub"><span class="tag tag-up">↑ +4.4%</span> vs 45 prev.</div>
+    </div>
+    <div class="kpi k-blue">
+      <div class="kpi-label">Total Impressions</div>
+      <div class="kpi-val">996</div>
+      <div class="kpi-sub"><span class="tag tag-up">↑ +6.9%</span> vs 932 prev.</div>
+    </div>
+    <div class="kpi k-amber">
+      <div class="kpi-label">Avg. CTR</div>
+      <div class="kpi-val">4.7%</div>
+      <div class="kpi-sub"><span class="tag tag-neutral">vs 4.8% prev.</span> Stable</div>
+    </div>
+    <div class="kpi k-red">
+      <div class="kpi-label">Avg. Position</div>
+      <div class="kpi-val">23.4</div>
+      <div class="kpi-sub"><span class="tag tag-neutral">vs 21 prev.</span> URL migration effect</div>
+    </div>
+  </div>
+
+  <div style="background:var(--surface2);border:1px solid rgba(245,158,11,.2);border-left:3px solid var(--amber);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:13px;color:var(--text-muted);line-height:1.7;">
+    <strong style="color:var(--amber);">Position Context:</strong> The avg. position sitting at 23.4 is directly tied to the URL migration from <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;">/pages/</code> → <code style="background:rgba(255,255,255,.06);padding:1px 5px;border-radius:3px;">/collections/</code>. Google temporarily re-evaluates pages at new URLs even with 301 redirects in place. Clicks and impressions are both up — the site is being discovered. Position recovery follows as the new URLs gain trust.
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Top Performing Pages</div>
+      <table class="tbl">
+        <thead><tr><th>Page</th><th>Clicks</th><th>Impr.</th><th>CTR</th></tr></thead>
+        <tbody>
+          <tr><td>Homepage</td><td>212</td><td>1,323</td><td>16.0%</td></tr>
+          <tr><td>/collections/stun-gun</td><td>25</td><td>470</td><td>5.3%</td></tr>
+          <tr><td>/pages/pepper-spray</td><td>26</td><td>331</td><td>7.9%</td></tr>
+          <tr><td>/collections/pepper-spray</td><td>18</td><td>197</td><td>9.1%</td></tr>
+          <tr><td>Hardshell Pepper Spray</td><td>8</td><td>303</td><td>2.6%</td></tr>
+          <tr><td>Blog — Pepper Spray Info</td><td>2</td><td>720</td><td>0.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Top Ranking Queries</div>
+      <table class="tbl">
+        <thead><tr><th>Keyword</th><th>Clicks</th><th>Pos.</th></tr></thead>
+        <tbody>
+          <tr><td>fury usa</td><td>47</td><td style="color:var(--green);font-weight:700;">#1.8</td></tr>
+          <tr><td>fury pepper spray</td><td>41</td><td style="color:var(--green);font-weight:700;">#1.7</td></tr>
+          <tr><td>fury defense</td><td>35</td><td style="color:var(--green);font-weight:700;">#1.2</td></tr>
+          <tr><td>fury hardshell pepper spray</td><td>6</td><td style="color:var(--green);font-weight:700;">#2.6</td></tr>
+          <tr><td>jogger stun gun v2</td><td>2</td><td style="color:var(--amber);font-weight:700;">#5.3</td></tr>
+          <tr><td>stun gun for self defense</td><td>1</td><td style="color:var(--text-muted);">#28</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SEMRUSH ═══════ -->
+<section id="semrush" class="section">
+  <div class="sec-eye">SEMrush — furyusa.com | July 1, 2026</div>
+  <div class="sec-title">Domain Authority & Backlink Profile</div>
+  <div class="sec-desc">Full domain analysis from SEMrush as of today.</div>
+
+  <div class="g4">
+    <div class="kpi k-red">
+      <div class="kpi-label">Authority Score</div>
+      <div class="kpi-val">5</div>
+      <div class="kpi-sub"><span class="tag tag-neutral">Building</span> Link campaign active</div>
+    </div>
+    <div class="kpi k-amber">
+      <div class="kpi-label">Organic Keywords</div>
+      <div class="kpi-val">78</div>
+      <div class="kpi-sub"><span class="tag tag-up">↑ from 65</span> last report</div>
+    </div>
+    <div class="kpi k-green">
+      <div class="kpi-label">Backlinks</div>
+      <div class="kpi-val">877</div>
+      <div class="kpi-sub"><span class="tag tag-up">Active</span> Daily building</div>
+    </div>
+    <div class="kpi k-blue">
+      <div class="kpi-label">Referring Domains</div>
+      <div class="kpi-val">346</div>
+      <div class="kpi-sub"><span class="tag tag-up">Multi-platform</span> expanding</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title">Top Organic Keywords (US)</div>
+      <table class="tbl">
+        <thead><tr><th>Keyword</th><th>Intent</th><th>Pos.</th><th>Vol.</th></tr></thead>
+        <tbody>
+          <tr><td>what is pepper spray</td><td><span class="tag tag-neutral">Info</span></td><td>73</td><td>720</td></tr>
+          <tr><td>ingredients in pepper spray</td><td><span class="tag tag-neutral">Info</span></td><td>54</td><td>140</td></tr>
+          <tr><td>how long does pepper spray last when sprayed</td><td><span class="tag tag-neutral">Info</span></td><td>36</td><td>70</td></tr>
+          <tr><td>how long does pepper spray burn</td><td><span class="tag tag-neutral">Info</span></td><td>46</td><td>90</td></tr>
+          <tr><td>how much does pepper spray hurt</td><td><span class="tag tag-neutral">Info</span></td><td>82</td><td>110</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px;background:var(--surface2);border-radius:8px;padding:12px;font-size:12px;color:var(--text-muted);line-height:1.6;">
+        📌 90.2% of keywords are informational intent — these are top-of-funnel. As commercial keyword content matures on the site, commercial intent rankings will follow.
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title">Keywords by Intent</div>
+        <div class="prog-wrap">
+          <div class="prog-head"><span class="prog-label">Informational</span><span class="prog-val">55 keywords · 90.2%</span></div>
+          <div class="prog-bar"><div class="prog-fill f-blue" style="width:90%;"></div></div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-head"><span class="prog-label">Commercial</span><span class="prog-val">5 keywords · 8.2%</span></div>
+          <div class="prog-bar"><div class="prog-fill f-amber" style="width:8%;"></div></div>
+        </div>
+        <div class="prog-wrap" style="margin-bottom:0;">
+          <div class="prog-head"><span class="prog-label">Navigational</span><span class="prog-val">1 keyword · 1.6%</span></div>
+          <div class="prog-bar"><div class="prog-fill f-green" style="width:2%;"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Backlink Profile</div>
+        <div class="stat-row"><div class="stat-name">Total Backlinks</div><div class="stat-val">877</div></div>
+        <div class="stat-row"><div class="stat-name">Follow Links</div><div class="stat-val" style="color:var(--green);">790+</div></div>
+        <div class="stat-row"><div class="stat-name">Nofollow Links</div><div class="stat-val">87</div></div>
+        <div class="stat-row"><div class="stat-name">Text Backlinks</div><div class="stat-val">881 (100%)</div></div>
+        <div class="stat-row"><div class="stat-name">Referring Domains</div><div class="stat-val">346</div></div>
+        <div class="stat-row" style="border:none;"><div class="stat-name">Top Anchor</div><div class="stat-val">furyusa.com</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top Anchor Texts</div>
+    <table class="tbl">
+      <thead><tr><th>Anchor Text</th><th>Domains</th><th>Backlinks</th></tr></thead>
+      <tbody>
+        <tr><td>furyusa.com</td><td>100</td><td>176</td></tr>
+        <tr><td>pepper spray for self defense</td><td>12</td><td>46</td></tr>
+        <tr><td>personal defense tools</td><td>7</td><td>35</td></tr>
+        <tr><td>pepper spray keychain</td><td>25</td><td>26</td></tr>
+        <tr><td>mini stun gun</td><td>18</td><td>19</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════ COMPETITORS ═══════ -->
+<section id="competitors" class="section">
+  <div class="sec-eye">SEMrush Competitive Intelligence</div>
+  <div class="sec-title">Why Competitors Rank Higher</div>
+  <div class="sec-desc">The client raised this question. Here is the data-backed answer — and what it means for FURY USA's roadmap.</div>
+
+  <div style="background:var(--surface2);border:1px solid rgba(59,130,246,.2);border-left:3px solid var(--blue);border-radius:10px;padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--text-muted);line-height:1.7;">
+    <strong style="color:var(--blue);">The honest answer:</strong> Competitors rank higher because of domain age, years of content accumulation, and a much larger backlink profile. This is not a gap that closes overnight — but it is a gap that closes with consistent execution. Every month we publish content and build links, the gap narrows.
+  </div>
+
+  <!-- GOGUARDED -->
+  <div class="comp-card">
+    <div class="comp-header">
+      <div>
+        <div class="comp-domain">goguarded.com</div>
+        <div class="comp-sub">Personal safety products — women-focused · Direct competitor</div>
+      </div>
+      <span class="pill p-live"><span class="pill-dot"></span>High Threat</span>
+    </div>
+    <div class="comp-stats">
+      <div class="cs"><div class="cs-label">SE Keywords</div><div class="cs-val" style="color:var(--amber);">905</div></div>
+      <div class="cs"><div class="cs-label">Common KW w/ Fury</div><div class="cs-val">1</div></div>
+      <div class="cs"><div class="cs-label">Niche</div><div class="cs-val" style="font-size:13px;">Women's safety</div></div>
+      <div class="cs"><div class="cs-label">Overlap Level</div><div class="cs-val" style="color:var(--red);">Direct</div></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--text-muted);line-height:1.7;">
+      <strong style="color:var(--text);">Why they rank:</strong> Focused exclusively on women's personal safety — extremely tight niche targeting. Content and keywords tightly aligned. Strong brand trust signals. Their 905 keywords show consistent content production over time.
+    </div>
+  </div>
+
+  <!-- GUARDDOG -->
+  <div class="comp-card">
+    <div class="comp-header">
+      <div>
+        <div class="comp-domain">guarddog-security.com</div>
+        <div class="comp-sub">Stun guns, pepper spray, personal safety · Direct competitor</div>
+      </div>
+      <span class="pill p-wip"><span class="pill-dot"></span>High Threat</span>
+    </div>
+    <div class="comp-stats">
+      <div class="cs"><div class="cs-label">SE Keywords</div><div class="cs-val" style="color:var(--red);">4,527</div></div>
+      <div class="cs"><div class="cs-label">Common KW w/ Fury</div><div class="cs-val">1</div></div>
+      <div class="cs"><div class="cs-label">Product Overlap</div><div class="cs-val" style="font-size:13px;">Stun guns, spray</div></div>
+      <div class="cs"><div class="cs-label">Overlap Level</div><div class="cs-val" style="color:var(--red);">Very Direct</div></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--text-muted);line-height:1.7;">
+      <strong style="color:var(--text);">Why they rank:</strong> 4,527 organic keywords — 58× more than FURY USA currently. This is the result of years of blog content, detailed product pages, buying guides, and comparison articles. They have built a content library that covers every search variation a buyer could enter. This is exactly what FURY USA's upcoming blog SEO pipeline will begin to address.
+    </div>
+  </div>
+
+  <!-- SABRERED -->
+  <div class="comp-card">
+    <div class="comp-header">
+      <div>
+        <div class="comp-domain">sabrered.com</div>
+        <div class="comp-sub">Pepper spray — market leader · Institutional brand</div>
+      </div>
+      <span class="pill p-live"><span class="pill-dot"></span>Established Leader</span>
+    </div>
+    <div class="comp-stats">
+      <div class="cs"><div class="cs-label">SE Keywords</div><div class="cs-val" style="color:var(--red);">18,096</div></div>
+      <div class="cs"><div class="cs-label">Common KW w/ Fury</div><div class="cs-val">2</div></div>
+      <div class="cs"><div class="cs-label">Category</div><div class="cs-val" style="font-size:13px;">Pepper spray leader</div></div>
+      <div class="cs"><div class="cs-label">Domain Age</div><div class="cs-val" style="font-size:13px;">20+ years</div></div>
+    </div>
+    <div style="margin-top:14px;font-size:12px;color:var(--text-muted);line-height:1.7;">
+      <strong style="color:var(--text);">Why they rank:</strong> SABRE is a decades-old brand with 18,000+ keywords, a massive backlink profile, and brand authority built over 20 years. They are not a realistic short-term benchmark — but their keyword coverage shows what's possible with sustained content investment. FURY USA does not need to compete with SABRE everywhere — we target the white spaces they don't own.
+    </div>
+  </div>
+
+  <!-- SUMMARY COMPARISON -->
+  <div class="card">
+    <div class="card-title">The Gap — and How We Close It</div>
+    <table class="tbl">
+      <thead><tr><th>Domain</th><th>SE Keywords</th><th>Backlinks</th><th>Strategy</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--red);font-weight:700;">furyusa.com</td>
+          <td>78</td>
+          <td>877</td>
+          <td><span class="tag tag-up">Building</span></td>
+        </tr>
+        <tr>
+          <td>goguarded.com</td>
+          <td>905</td>
+          <td>—</td>
+          <td><span class="tag tag-neutral">Women-focused niche</span></td>
+        </tr>
+        <tr>
+          <td>guarddog-security.com</td>
+          <td>4,527</td>
+          <td>—</td>
+          <td><span class="tag tag-neutral">High content volume</span></td>
+        </tr>
+        <tr>
+          <td>sabrered.com</td>
+          <td>18,096</td>
+          <td>—</td>
+          <td><span class="tag tag-neutral">20+ yr legacy brand</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:16px;background:var(--surface2);border-radius:8px;padding:14px;font-size:12px;color:var(--text-muted);line-height:1.7;">
+      <strong style="color:#fff;">The keyword gap closes one way: content.</strong> FURY USA needs product pages expanded to 500+ words, category pages with buying guides, and 50+ blog posts covering every informational query in the niche. This is the exact pipeline we are building. Guarddog's 4,527 keywords didn't appear overnight — they were earned post by post, page by page. We are starting that same process for FURY USA now.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WORK SUMMARY ═══════ -->
+<section id="work" class="section">
+  <div class="sec-eye">Campaign Work Summary — July 2026</div>
+  <div class="sec-title">What's Been Done & What's Active</div>
+  <div class="sec-desc">A clear breakdown of completed work, ongoing work, and what's coming next.</div>
+
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title">✅ Completed — On-Page</div>
+        <div class="work-row">
+          <div class="work-icon wi-green">🏗️</div>
+          <div>
+            <div class="work-title">Site Architecture Rebuild</div>
+            <div class="work-desc">Migrated URL structure from /pages/ to /collections/. 301 redirect map created and being deployed. Sitemap resubmitted to Google.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-green">📄</div>
+          <div>
+            <div class="work-title">Stun Guns & Pepper Spray Category Pages</div>
+            <div class="work-desc">Full keyword-mapped SEO content published. Each keyword group gets its own H1/H2/H3 heading with body copy beneath. FAQ schema added.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-green">🔍</div>
+          <div>
+            <div class="work-title">Technical SEO Audit</div>
+            <div class="work-desc">404 errors identified. Broken links mapped. Schema markup (Product, FAQ, Breadcrumb) implemented across key pages.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-green">🛒</div>
+          <div>
+            <div class="work-title">Wholesale Page</div>
+            <div class="work-desc">Standalone B2B/wholesale landing page created targeting bulk buyers and dealers.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🔗 Ongoing — Off-Page</div>
+        <div class="work-row">
+          <div class="work-icon wi-red">🔗</div>
+          <div>
+            <div class="work-title">Tier 1 Link Building — Daily</div>
+            <div class="work-desc">877 backlinks across 346 referring domains. Web 2.0 properties, article platforms, citations, and social backlinks built daily. Accounts are rebuilt immediately if banned.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-red">📌</div>
+          <div>
+            <div class="work-title">Social Platforms as Backlink Sources</div>
+            <div class="work-desc">LinkedIn, Instagram, YouTube, Facebook — used purely to secure high-DA backlinks (DA 93–100). Social media management is not in scope.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-red">📋</div>
+          <div>
+            <div class="work-title">Business Citations</div>
+            <div class="work-desc">NAP listings built across Manta, Hotfrog, Brownbook, Cylex, Enroll Business and others for local trust signals.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-title">🔄 Active Right Now</div>
+        <div class="work-row">
+          <div class="work-icon wi-amber">🎨</div>
+          <div>
+            <div class="work-title">Homepage Design & Layout</div>
+            <div class="work-desc">Developer actively implementing new homepage. Trust badges, featured categories, "Why Choose FURY USA" section, and hero messaging all in build.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-amber">🛍️</div>
+          <div>
+            <div class="work-title">Product Consolidation</div>
+            <div class="work-desc">Separate color listings being merged into single parent products with variant selectors. Reduces bounce rate and consolidates page authority.</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="work-icon wi-amber">📂</div>
+          <div>
+            <div class="work-title">Pocket Knives & Combo Kits Pages</div>
+            <div class="work-desc">Category page content in production — same keyword-mapped format as Stun Guns and Pepper Spray.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">⏳ Coming Next — Blog SEO Pipeline</div>
+        <div style="background:var(--surface2);border-radius:10px;padding:16px;margin-bottom:0;">
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">A structured content engine — every step done in-house:</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">1</div>
+              <div style="font-size:13px;color:var(--text);">Topic Research — 50+ topic ideas identified</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--surface3);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">2</div>
+              <div style="font-size:13px;color:var(--text-muted);">Keyword Research per topic</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--surface3);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">3</div>
+              <div style="font-size:13px;color:var(--text-muted);">SEO Content Writing</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--surface3);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">4</div>
+              <div style="font-size:13px;color:var(--text-muted);">Custom Graphics per post</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:26px;height:26px;border-radius:50%;background:var(--surface3);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;">5</div>
+              <div style="font-size:13px;color:var(--text-muted);">Per-post backlink building</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">Prepared for <span class="fb">FURY USA</span> · furyusa.com · Confidential</div>
+  <div class="fr">July 1, 2026 · Data: GA4 · Google Search Console · SEMrush</div>
+</footer>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
